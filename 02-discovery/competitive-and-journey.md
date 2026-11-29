@@ -8,4 +8,4 @@
 - **The process, the 3 to 5 manual steps the user takes to get the job done:** 1. Opens StreamLine to find a movie. 2. Scrolls for about 20 minutes. 3. Closes the app without playing anything. 4. Puts on a DVD.
 - **Core frustration, the exact moment the process feels most “broken”:** After 20 minutes of scrolling, nothing feels worth pressing play on. She gives up on StreamLine for the night.
 - **The evidence, a specific quote or behavior from the research that proves this:** In UXR-01, Priya said she scrolled for about 20 minutes, closed StreamLine without watching anything, and went back to a DVD.
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/chasefacer-glitch/pm-final-project/blob/dd186064981b2aa85f4be813a538bf41562291b0/02-discovery/journey-map.md
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/chasefacer-glitch/pm-final-project/blob/main/02-discovery/journey-map.md

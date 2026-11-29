@@ -1,13 +1,13 @@
 # A2 — Why You'll Love This Label, Simplified PRD (StreamLine)
 
-**Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype · **Persona:** Frustrated Viewer (Priya, UXR-01): a longtime subscriber who scrolls for 20 minutes and then puts on a DVD
+**Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype · **Persona:** Wanderer (Priya, UXR-01): a subscriber who opens the app now and then, scrolls for 20 minutes and then puts on a DVD
 
 ## 1. The Big Picture
 - **Vision:** Help users spend less time browsing and more time watching movies they're excited about.
 - **Press release:** StreamLine introduces “Why You'll Love This,” a new Spotlight feature that gives users a short, relevant explanation of why a movie is worth watching.
 
 Instead of spending 20 minutes scrolling through endless recommendations, users can quickly understand what makes each movie appealing and feel more confident in their choice.
-- **Success metric:** Browse-to-play conversion rate
+- **Success metric:** Browse-to-play conversion rate (leading indicator for M3 month-one retention)
 - **Guardrail:** Movie completion rate must not decrease.
 
 ## 2. The Details

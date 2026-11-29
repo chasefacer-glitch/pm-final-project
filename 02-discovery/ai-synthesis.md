@@ -41,7 +41,7 @@ Slow cold start on older TVs. Launch takes about 11 seconds on average, and user
 
 Minor Technical Debt (Low): Subtitle timing drifts on titles longer than 90 minutes (BUG-1099), cover-art thumbnails sometimes fail to load on slow connections (BUG-1104), and the Continue Watching row keeps finished titles for up to 48 hours (BUG-1121).
 
-On severity: where a user interview showed more impact than the bug report’s rating, I raised it. Natural-language search is High here, not Medium, because it’s the main fallback when browsing fails. I kept autoplay at Medium even though one user muted their TV over it. If you want this as a doc you can keep for the module submission, I can make one.
+On severity: where a user interview showed more impact than the bug report’s rating, I raised it. Natural-language search is High here, not Medium, because it’s the main fallback when browsing fails. I kept autoplay at Medium even though one user muted their TV over it.
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes: It caught the playback freeze, missing watchlist item, and loud autoplay.
 - **Did it smooth over a critical frustration into a generic bullet point?:** Some: It said users switched apps but left out that Raj gave up and opened YouTube after a minute of buffering.
 - **Did the AI try to suggest features or a roadmap despite the constraints?:** No

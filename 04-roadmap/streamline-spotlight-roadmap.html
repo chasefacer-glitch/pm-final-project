@@ -113,19 +113,19 @@
   // Quadrant = Impact × Effort. Edit here to reclassify.
   const QUADRANTS = {
     qw: { label: "Quick Win", color: "var(--qw)", desc: "High impact · Low effort" },
-    bb: { label: "Big Bet",   color: "var(--bb)", desc: "High impact · High effort" },
+    bb: { label: "Major Project", color: "var(--bb)", desc: "High impact · High effort" },
     fi: { label: "Fill-In",   color: "var(--fi)", desc: "Low impact · Low effort" },
-    mp: { label: "Money Pit", color: "var(--mp)", desc: "Low impact · High effort" }
+    mp: { label: "Time Sinker", color: "var(--mp)", desc: "Low impact · High effort" }
   };
 
   const FEATURES = [
-    { id:"A1",  name:"Spotlight Curated Rail",          why:"Reduces choice overload through human-led curation.",            q:"bb", lane:"now" },
+    { id:"A1",  name:"Spotlight Curated Rail",          why:"Reduces choice overload through human-led curation.",            q:"qw", lane:"now" },
     { id:"A2",  name:"'Why You'll Love This' Label",    why:"Helps users make faster, more confident decisions.",             q:"qw", lane:"now" },
     { id:"A4",  name:"Mood-Based Entry Point",          why:"Matches how users choose movies based on mood.",                  q:"qw", lane:"now" },
-    { id:"A3",  name:"Hidden Gem Badge",                why:"Highlights overlooked movies with minimal effort.",               q:"fi", lane:"next" },
-    { id:"A5",  name:"Personalized Spotlight Queue",    why:"Users currently lack trust in algorithmic recommendations.",      q:"bb", lane:"later" },
-    { id:"A6",  name:"Spotlight Digest Email",          why:"Our persona already opens the app regularly.",                    q:"fi", lane:"later" },
-    { id:"A7",  name:"Curator Profiles",                why:"Could build trust but doesn't directly solve discovery friction.", q:"mp", lane:"later" },
+    { id:"A3",  name:"Hidden Gem Badge",                why:"Highlights overlooked movies with minimal effort.",               q:"fi", lane:"later" },
+    { id:"A5",  name:"Personalized Spotlight Queue",    why:"Big bet once curation rebuilds trust in recommendations.",         q:"bb", lane:"next" },
+    { id:"A6",  name:"Spotlight Digest Email",          why:"Doesn't fix the browsing friction once she's in the app.",                    q:"fi", lane:"later" },
+    { id:"A7",  name:"Curator Profiles",                why:"Could build trust but doesn't directly solve discovery friction.", q:"mp", lane:"cut" },
     { id:"A8",  name:"Watch Party (Spotlight)",         why:"Doesn't address the core discovery problem.",                     q:"mp", lane:"cut" },
     { id:"A9",  name:"Advanced Filter Engine",          why:"Adds complexity and potentially more decision fatigue.",          q:"mp", lane:"cut" },
     { id:"A10", name:"Offline Download (Spotlight)",    why:"Doesn't help users decide what to watch.",                        q:"mp", lane:"cut" }

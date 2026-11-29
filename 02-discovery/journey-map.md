@@ -6,7 +6,7 @@
 
 ## Persona
 
-- **Persona:** A longtime StreamLine subscriber who opens the app most evenings.
+- **Persona:** A Wanderer: a StreamLine subscriber who opens the app now and then, browses trending rows and often leaves without watching.
 - **Goal:** Find a movie she's excited to watch tonight without spending 20 minutes scrolling.
 - **Today's friction:** None of the recommendations stand out. After 20 minutes of scrolling, she closes the app and puts on a DVD.
 
