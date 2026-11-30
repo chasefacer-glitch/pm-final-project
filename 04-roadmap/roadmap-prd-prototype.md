@@ -40,3 +40,6 @@
 - **A8 Watch Party (Spotlight)**, Sales request; no one in the research asked for group viewing.
 - **A9 Advanced Filter Engine**, More filters means more choosing, the opposite of what Tom left for.
 - **A10 Offline Download (Spotlight)**, Doesn't help anyone decide what to watch; no research signal.
+
+## Interactive roadmap
+- https://claude.ai/artifact/XTyFa66aGL72VGrvQHfWui
