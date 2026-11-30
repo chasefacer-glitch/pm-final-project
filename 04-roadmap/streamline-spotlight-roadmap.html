@@ -2,71 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StreamLine Spotlight · Roadmap</title>
 <style>
   :root{
-    --bg:#0f1117; --panel:#171a23; --card:#1f2330; --line:#2a2f3d;
-    --text:#e8eaf0; --muted:#9097a8; --accent:#ffb547;
-    --qw:#3ecf8e; --bb:#5b8cff; --fi:#b28cff; --mp:#ff6b6b;
+    --bg:#f6f5f2; --surface:#ffffff; --ink:#16151a; --muted:#6b6874; --line:#e4e1da;
+    --now:#e8492f; --next:#2f6fe8; --later:#8a8794;
+    --qw:#1f8a5b; --qw-bg:#e3f4ec;
+    --bb:#2f5fd0; --bb-bg:#e4ebfb;
+    --fi:#9a6a00; --fi-bg:#fbf1d9;
+    --mp:#b23a3a; --mp-bg:#f9e3e3;
+    --radius:12px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding:40px 32px 64px}
-  .wrap{max-width:1240px;margin:0 auto}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1280px;margin:0 auto;padding:40px 28px 64px}
 
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  h1{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-top:6px}
-  .meta{color:var(--muted);font-size:14px;margin-top:4px}
+  header{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-size:32px;letter-spacing:-.02em;font-weight:700;margin-top:4px}
+  h1 span{color:var(--now)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .pill{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .pill b{color:var(--ink);font-weight:600}
 
-  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,opacity .15s}
-  .chip:hover{border-color:#444b5c}
-  .chip.off{opacity:.35}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .toolbar .label{font-size:12px;color:var(--muted);margin-right:4px}
+  .chip{font:inherit;font-size:13px;font-weight:500;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+  .chip:hover{border-color:#c9c5bc}
   .chip .dot{width:8px;height:8px;border-radius:50%}
-  .reset{color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip .n{font-size:11px;opacity:.6}
+  .btn{font:inherit;font-size:13px;cursor:pointer;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted)}
+  .btn:hover{color:var(--ink);border-color:#c9c5bc}
 
-  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .lane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:220px;display:flex;flex-direction:column;transition:border-color .15s,background .15s}
-  .lane.over{border-color:var(--accent);background:#1b1f2a}
-  .lane-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-  .lane-title{font-size:15px;font-weight:700;letter-spacing:.06em}
-  .count{font-size:12px;color:var(--muted);background:var(--card);padding:2px 8px;border-radius:999px}
-  .lane-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
-  .lane[data-lane="now"] .lane-title{color:var(--accent)}
-  .cards{display:flex;flex-direction:column;gap:10px;flex:1}
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .lane{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:260px;display:flex;flex-direction:column;transition:background .15s,border-color .15s}
+  .lane.drag-over{background:#fff;border-color:var(--ink);border-style:dashed}
+  .lane-head{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .lane-title{display:flex;align-items:center;gap:10px}
+  .lane-title .bar{width:4px;height:22px;border-radius:2px}
+  .lane-title h2{font-size:15px;letter-spacing:.08em;font-weight:800}
+  .lane-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cards{display:flex;flex-direction:column;gap:12px;flex:1}
 
-  .card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--q);border-radius:10px;padding:13px 14px;cursor:grab;transition:transform .12s,box-shadow .12s}
-  .card:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  .card.dragging{opacity:.4}
-  .card.hidden{display:none}
-  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
-  .id{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em}
-  .name{font-size:14.5px;font-weight:600;margin-top:1px}
-  .why{font-size:13px;color:#c3c8d4}
-  .badge{flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;color:var(--q);background:color-mix(in srgb,var(--q) 16%,transparent);white-space:nowrap}
-  .empty{font-size:12.5px;color:#5d6475;text-align:center;padding:18px 0;border:1px dashed var(--line);border-radius:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 15px;cursor:grab;transition:box-shadow .15s,transform .15s,opacity .2s;position:relative}
+  .card:hover{box-shadow:0 6px 20px -8px rgba(22,21,26,.18);transform:translateY(-1px)}
+  .card.dragging{opacity:.4;cursor:grabbing}
+  .card.dim{opacity:.18;filter:grayscale(1)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .id{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .card h3{font-size:15px;font-weight:650;letter-spacing:-.005em;margin-top:2px}
+  .card p{font-size:13.5px;color:#45424c}
+  .badge{flex-shrink:0;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .q-qw{color:var(--qw);background:var(--qw-bg)}
+  .q-bb{color:var(--bb);background:var(--bb-bg)}
+  .q-fi{color:var(--fi);background:var(--fi-bg)}
+  .q-mp{color:var(--mp);background:var(--mp-bg)}
+  .moved{position:absolute;top:-8px;right:12px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 6px;border-radius:4px}
 
-  .cut{margin-top:16px;background:transparent;border:1px dashed #3a3f4e;min-height:auto}
-  .cut .lane-title{color:var(--mp)}
-  .cut .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .cut .card{opacity:.78}
-  .cut .card .name{text-decoration:line-through;text-decoration-color:rgba(255,107,107,.55)}
+  .cut{margin-top:28px;border:1px dashed #cfcbc2;border-radius:16px;padding:16px 18px;background:transparent}
+  .cut.drag-over{background:#fff;border-color:var(--mp)}
+  .cut .lane-head{border-bottom-style:dashed}
+  .cut .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cut .card{background:#fbfaf8}
+  .cut .card h3{text-decoration:line-through;text-decoration-color:rgba(178,58,58,.5);text-decoration-thickness:1.5px;color:#5a5762}
 
-  .legend{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .legend div{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-  .legend b{display:block;font-size:12.5px;margin-bottom:2px}
-  .hint{font-size:12px;color:#5d6475;margin-top:14px;text-align:center}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:12px;color:var(--muted)}
+  .legend div{display:flex;align-items:center;gap:7px}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
 
-  @media (max-width:900px){
-    .board,.cut .cards,.legend{grid-template-columns:1fr}
-    body{padding:24px 16px}
-  }
+  @media (max-width:960px){.board{grid-template-columns:1fr}.cut .cards{grid-template-columns:1fr}}
   @media print{
-    body{background:#fff;color:#111}
-    .controls,.hint{display:none}
-    .lane,.card,.legend div{background:#fff;border-color:#ddd}
-    .why,.meta,.lane-sub{color:#444}
+    body{background:#fff}.toolbar,.hint{display:none}
+    .card{break-inside:avoid;box-shadow:none!important;transform:none!important}
+    .card.dim{opacity:1;filter:none}
   }
 </style>
 </head>
@@ -75,124 +86,152 @@
   <header>
     <div>
       <div class="eyebrow">Product Roadmap</div>
-      <h1>StreamLine Spotlight</h1>
-      <div class="meta">Team: 2 engineers + 1 designer · Goal: reduce discovery friction</div>
+      <h1>StreamLine <span>Spotlight</span></h1>
+      <div class="meta">
+        <span class="pill"><b>Team</b> 2 engineers + 1 designer</span>
+        <span class="pill"><b>Bet</b> Human curation beats the algorithm for Wanderers</span>
+      </div>
     </div>
-    <div class="controls" id="filters"></div>
+    <div class="toolbar" id="filters">
+      <span class="label">Filter</span>
+    </div>
   </header>
 
-  <section class="board">
-    <div class="lane" data-lane="now">
-      <div class="lane-head"><span class="lane-title">NOW</span><span class="count"></span></div>
-      <div class="lane-sub">3-week sprint</div>
-      <div class="cards"></div>
-    </div>
-    <div class="lane" data-lane="next">
-      <div class="lane-head"><span class="lane-title">NEXT</span><span class="count"></span></div>
-      <div class="lane-sub">Following 1–2 sprints</div>
-      <div class="cards"></div>
-    </div>
-    <div class="lane" data-lane="later">
-      <div class="lane-head"><span class="lane-title">LATER</span><span class="count"></span></div>
-      <div class="lane-sub">Backlog</div>
-      <div class="cards"></div>
-    </div>
-  </section>
+  <main>
+    <div class="board" id="board"></div>
+    <section class="cut" id="cut"></section>
+  </main>
 
-  <section class="lane cut" data-lane="cut">
-    <div class="lane-head"><span class="lane-title">CUT LIST</span><span class="count"></span></div>
-    <div class="lane-sub">Deliberately out of scope</div>
-    <div class="cards"></div>
-  </section>
-
-  <section class="legend" id="legend"></section>
-  <p class="hint">Drag cards between lanes to explore trade-offs · Click a quadrant to filter · Reset restores the plan</p>
+  <div class="legend" id="legend"></div>
+  <p class="hint">Drag cards between lanes to explore trade-offs · <button class="btn" id="reset">Reset</button> <button class="btn" onclick="window.print()">Print</button></p>
 </div>
 
 <script>
-  // Quadrant = Impact × Effort. Edit here to reclassify.
-  const QUADRANTS = {
-    qw: { label: "Quick Win", color: "var(--qw)", desc: "High impact · Low effort" },
-    bb: { label: "Major Project", color: "var(--bb)", desc: "High impact · High effort" },
-    fi: { label: "Fill-In",   color: "var(--fi)", desc: "Low impact · Low effort" },
-    mp: { label: "Time Sinker", color: "var(--mp)", desc: "Low impact · High effort" }
-  };
+const QUADRANTS = {
+  qw: { label: "Quick Win", desc: "High impact · Low effort", color: "var(--qw)" },
+  bb: { label: "Big Bet",   desc: "High impact · High effort", color: "var(--bb)" },
+  fi: { label: "Fill-In",   desc: "Low impact · Low effort",  color: "var(--fi)" },
+  mp: { label: "Money Pit", desc: "Low impact · High effort", color: "var(--mp)" }
+};
 
-  const FEATURES = [
-    { id:"A1",  name:"Spotlight Curated Rail",          why:"Reduces choice overload through human-led curation.",            q:"qw", lane:"now" },
-    { id:"A2",  name:"'Why You'll Love This' Label",    why:"Helps users make faster, more confident decisions.",             q:"qw", lane:"now" },
-    { id:"A4",  name:"Mood-Based Entry Point",          why:"Matches how users choose movies based on mood.",                  q:"qw", lane:"now" },
-    { id:"A3",  name:"Hidden Gem Badge",                why:"Highlights overlooked movies with minimal effort.",               q:"fi", lane:"later" },
-    { id:"A5",  name:"Personalized Spotlight Queue",    why:"Big bet once curation rebuilds trust in recommendations.",         q:"bb", lane:"next" },
-    { id:"A6",  name:"Spotlight Digest Email",          why:"Doesn't fix the browsing friction once she's in the app.",                    q:"fi", lane:"later" },
-    { id:"A7",  name:"Curator Profiles",                why:"Could build trust but doesn't directly solve discovery friction.", q:"mp", lane:"cut" },
-    { id:"A8",  name:"Watch Party (Spotlight)",         why:"Doesn't address the core discovery problem.",                     q:"mp", lane:"cut" },
-    { id:"A9",  name:"Advanced Filter Engine",          why:"Adds complexity and potentially more decision fatigue.",          q:"mp", lane:"cut" },
-    { id:"A10", name:"Offline Download (Spotlight)",    why:"Doesn't help users decide what to watch.",                        q:"mp", lane:"cut" }
-  ];
+const LANES = [
+  { key: "now",   title: "NOW",   sub: "3-week sprint",         color: "var(--now)" },
+  { key: "next",  title: "NEXT",  sub: "Following 1–2 sprints", color: "var(--next)" },
+  { key: "later", title: "LATER", sub: "Backlog",               color: "var(--later)" }
+];
 
-  const original = FEATURES.map(f => f.lane);
-  const active = new Set(Object.keys(QUADRANTS));
-  const lanes = [...document.querySelectorAll("[data-lane]")];
+const FEATURES = [
+  { id:"A1",  name:"Spotlight Curated Rail",        lane:"now",   q:"qw", why:"Hand-picked rail replaces the sequel-stuffed rows Tom quit over." },
+  { id:"A2",  name:"'Why You'll Love This' Label",  lane:"now",   q:"qw", why:"Curator-written reason a pick is worth it, so Wanderers press play faster." },
+  { id:"A3",  name:"Hidden Gem Badge",              lane:"next",  q:"fi", why:"Cheap way to surface films worth a look beyond trending rows; no proof yet it moves retention." },
+  { id:"A4",  name:"Mood-Based Entry Point",        lane:"next",  q:"qw", why:"Research says people choose by mood, but it adds a login step. Rail + label test the bet first." },
+  { id:"A6",  name:"Spotlight Digest Email",        lane:"next",  q:"qw", why:"Copies the weekly picks that won Tom over; reaches Wanderers who open the app 1.1×/wk." },
+  { id:"A5",  name:"Personalized Spotlight Queue",  lane:"later", q:"mp", why:"AI taste lists repeat the algorithm Tom stopped trusting. Prove human curation first." },
+  { id:"A7",  name:"Curator Profiles",              lane:"later", q:"mp", why:"Named curators rebuild the trust Tom lost. Add once the rail proves out." },
+  { id:"A8",  name:"Watch Party (Spotlight)",       lane:"cut",   q:"mp", why:"Sales request; no one in the research asked for group viewing." },
+  { id:"A9",  name:"Advanced Filter Engine",        lane:"cut",   q:"mp", why:"More filters means more choosing, the opposite of what Tom left for." },
+  { id:"A10", name:"Offline Download (Spotlight)",  lane:"cut",   q:"mp", why:"Doesn't help anyone decide what to watch; no research signal." }
+];
 
-  function render(){
-    lanes.forEach(l => l.querySelector(".cards").innerHTML = "");
-    FEATURES.forEach(f => {
-      const q = QUADRANTS[f.q];
-      const el = document.createElement("article");
-      el.className = "card" + (active.has(f.q) ? "" : " hidden");
-      el.draggable = true;
-      el.dataset.id = f.id;
-      el.style.setProperty("--q", q.color);
-      el.innerHTML = `
-        <div class="card-top">
-          <div><div class="id">${f.id}</div><div class="name">${f.name}</div></div>
-          <span class="badge">${q.label}</span>
-        </div>
-        <div class="why">${f.why}</div>`;
-      el.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", f.id); el.classList.add("dragging"); });
-      el.addEventListener("dragend", () => el.classList.remove("dragging"));
-      document.querySelector(`[data-lane="${f.lane}"] .cards`).appendChild(el);
-    });
-    lanes.forEach(l => {
-      const visible = l.querySelectorAll(".card:not(.hidden)").length;
-      l.querySelector(".count").textContent = visible;
-      if (!visible) l.querySelector(".cards").insertAdjacentHTML("beforeend", `<div class="empty">Drop a card here</div>`);
-    });
-  }
+const original = Object.fromEntries(FEATURES.map(f => [f.id, f.lane]));
+let active = null;
 
-  lanes.forEach(l => {
-    l.addEventListener("dragover", e => { e.preventDefault(); l.classList.add("over"); });
-    l.addEventListener("dragleave", e => { if (!l.contains(e.relatedTarget)) l.classList.remove("over"); });
-    l.addEventListener("drop", e => {
-      e.preventDefault(); l.classList.remove("over");
-      const f = FEATURES.find(x => x.id === e.dataTransfer.getData("text/plain"));
-      if (f && f.lane !== l.dataset.lane){ f.lane = l.dataset.lane; render(); }
-    });
-  });
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
-  const filters = document.getElementById("filters");
-  Object.entries(QUADRANTS).forEach(([key, q]) => {
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.innerHTML = `<span class="dot" style="background:${q.color}"></span>${q.label}`;
-    b.onclick = () => { active.has(key) ? active.delete(key) : active.add(key); b.classList.toggle("off"); render(); };
-    filters.appendChild(b);
-  });
-  const reset = document.createElement("button");
-  reset.className = "chip reset"; reset.textContent = "↺ Reset";
-  reset.onclick = () => {
-    FEATURES.forEach((f, i) => f.lane = original[i]);
-    Object.keys(QUADRANTS).forEach(k => active.add(k));
-    filters.querySelectorAll(".chip").forEach(c => c.classList.remove("off"));
-    render();
-  };
-  filters.appendChild(reset);
+function cardHTML(f){
+  const q = QUADRANTS[f.q];
+  const moved = original[f.id] !== f.lane ? `<span class="moved">Moved</span>` : "";
+  return `<article class="card" draggable="true" data-id="${f.id}" data-q="${f.q}">
+    ${moved}
+    <div class="card-top">
+      <div><div class="id">${f.id}</div><h3>${esc(f.name)}</h3></div>
+      <span class="badge q-${f.q}" title="${q.desc}">${q.label}</span>
+    </div>
+    <p>${esc(f.why)}</p>
+  </article>`;
+}
+
+function laneHead(title, sub, color, n){
+  return `<div class="lane-head">
+    <div><div class="lane-title"><span class="bar" style="background:${color}"></span><h2>${title}</h2></div>
+    <div class="lane-sub">${sub}</div></div>
+    <span class="count">${n} item${n===1?"":"s"}</span>
+  </div>`;
+}
+
+function render(){
+  const board = document.getElementById("board");
+  board.innerHTML = LANES.map(l => {
+    const items = FEATURES.filter(f => f.lane === l.key);
+    return `<section class="lane" data-lane="${l.key}">
+      ${laneHead(l.title, l.sub, l.color, items.length)}
+      <div class="cards">${items.map(cardHTML).join("")}</div>
+    </section>`;
+  }).join("");
+
+  const cutItems = FEATURES.filter(f => f.lane === "cut");
+  const cut = document.getElementById("cut");
+  cut.dataset.lane = "cut";
+  cut.innerHTML = laneHead("CUT LIST", "Deliberately not building — and why", "var(--mp)", cutItems.length)
+    + `<div class="cards">${cutItems.map(cardHTML).join("")}</div>`;
+
+  applyFilter();
+  bindDrag();
+}
+
+function renderFilters(){
+  const bar = document.getElementById("filters");
+  bar.innerHTML = `<span class="label">Filter</span>` +
+    Object.entries(QUADRANTS).map(([k,q]) => {
+      const n = FEATURES.filter(f => f.q === k).length;
+      return `<button class="chip" data-q="${k}" aria-pressed="false" title="${q.desc}">
+        <span class="dot" style="background:${q.color}"></span>${q.label}<span class="n">${n}</span></button>`;
+    }).join("");
+  bar.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+    active = active === btn.dataset.q ? null : btn.dataset.q;
+    bar.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === active));
+    applyFilter();
+  }));
 
   document.getElementById("legend").innerHTML = Object.values(QUADRANTS)
-    .map(q => `<div><b style="color:${q.color}">${q.label}</b>${q.desc}</div>`).join("");
+    .map(q => `<div><span class="chip dot" style="padding:0;width:10px;height:10px;border:0;background:${q.color}"></span><b style="color:var(--ink);font-weight:600">${q.label}</b> ${q.desc}</div>`).join("");
+}
 
+function applyFilter(){
+  document.querySelectorAll(".card").forEach(c =>
+    c.classList.toggle("dim", active !== null && c.dataset.q !== active));
+}
+
+function bindDrag(){
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("dragstart", e => {
+      card.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", card.dataset.id);
+      e.dataTransfer.effectAllowed = "move";
+    });
+    card.addEventListener("dragend", () => card.classList.remove("dragging"));
+  });
+  document.querySelectorAll("[data-lane]").forEach(zone => {
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+    zone.addEventListener("dragleave", e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove("drag-over"); });
+    zone.addEventListener("drop", e => {
+      e.preventDefault();
+      zone.classList.remove("drag-over");
+      const f = FEATURES.find(x => x.id === e.dataTransfer.getData("text/plain"));
+      if (f && f.lane !== zone.dataset.lane){ f.lane = zone.dataset.lane; render(); }
+    });
+  });
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  FEATURES.forEach(f => f.lane = original[f.id]);
+  active = null;
+  renderFilters();
   render();
+});
+
+renderFilters();
+render();
 </script>
 </body>
 </html>
