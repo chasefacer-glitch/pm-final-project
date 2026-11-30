@@ -56,3 +56,6 @@ Instead of a row of sequels picked by an algorithm, every Spotlight film comes w
 
 ---
 **Builder hook:** Build a working prototype based on this PRD. Use the User Story as the core flow, Functional Requirements as build constraints, and prioritize speed and clarity over visual complexity.
+
+**Prototype:**
+- Lovable: https://why-youll-love-movies.lovable.app

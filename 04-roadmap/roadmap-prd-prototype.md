@@ -42,4 +42,4 @@
 - **A10 Offline Download (Spotlight)**, Doesn't help anyone decide what to watch; no research signal.
 
 ## Interactive roadmap
-- https://why-youll-love-movies.lovable.app
+- https://claude.ai/artifact/XTyFa66aGL72VGrvQHfWui
