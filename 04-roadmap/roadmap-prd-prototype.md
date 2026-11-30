@@ -2,43 +2,41 @@
 
 **Team:** 2 engineers + 1 designer
 
-**Clickable roadmap:** [streamline-spotlight-roadmap.html](https://htmlpreview.github.io/?https://github.com/chasefacer-glitch/pm-final-project/blob/main/04-roadmap/streamline-spotlight-roadmap.html)
-
 ## Strategic anchors
-- **Persona:** Wanderer (e.g., Priya, UXR-01): a subscriber who opens the app now and then and wants to quickly find a movie she's excited to watch.
-- **Primary metric:** Browse-to-play conversion rate, the leading indicator for the M3 primary metric (month-one retention of Wanderers).
-- **Moment of misery:** None of the recommendations stand out. After 20 minutes of scrolling, she closes the app and puts on a DVD.
-- **Guardrail:** Movie completion rate must not decrease.
+- **Persona:** Tom, The Lapsed Cinephile: a discerning film lover who cancelled StreamLine because it felt like "a warehouse."
+- **Primary metric:** Month-one retention for new Wanderers who see Spotlight vs a test group.
+- **Moment of misery:** He watched one action film, and his "Because you watched" row filled with three more sequels. That convinced him the algorithm sees a genre, not a person.
+- **Guardrail:** Power User sessions per week (4.8) can't drop more than 5%.
 
 ## Scoring
 | Feature | Value | Effort | Quadrant | Decision | Rationale |
 |---|---|---|---|---|---|
-| A1 Spotlight Curated Rail | 5 | 2 | Quick Win | Now | Reduces choice overload through human-led curation. |
-| A2 'Why You'll Love This' Label | 5 | 2 | Quick Win | Now | Helps users make faster, more confident decisions. |
-| A3 Hidden Gem Badge | 2 | 1 | Fill-In | Later | Highlights overlooked movies with minimal effort. |
-| A4 Mood-Based Entry Point | 4 | 2 | Quick Win | Now | Matches how users choose movies based on mood. |
-| A5 Personalized Spotlight Queue | 3 | 4 | Major Project | Next | Big bet once curation rebuilds trust in recommendations. |
-| A6 Spotlight Digest Email | 2 | 2 | Fill-In | Later | Doesn't fix the browsing friction once she's in the app. |
-| A7 Curator Profiles | 1 | 3 | Time Sinker | Cut | Could build trust but doesn't directly solve discovery friction. |
-| A8 Watch Party (Spotlight) | 1 | 5 | Time Sinker | Cut | Doesn't address the core discovery problem. |
-| A9 Advanced Filter Engine | 2 | 4 | Time Sinker | Cut | Adds complexity and potentially more decision fatigue. |
-| A10 Offline Download (Spotlight) | 1 | 5 | Time Sinker | Cut | Doesn't help users decide what to watch. |
+| A1 Spotlight Curated Rail | 5 | 2 | Quick Win | Now | Hand-picked rail replaces the sequel-stuffed rows Tom quit over. |
+| A2 'Why You'll Love This' Label | 5 | 2 | Quick Win | Now | Curator-written reason a pick is worth it, so Wanderers press play faster. |
+| A3 Hidden Gem Badge | 2 | 1 | Fill-In | Next | Cheap way to surface films worth a look beyond trending rows; no proof yet it moves retention. |
+| A4 Mood-Based Entry Point | 4 | 2 | Quick Win | Next | Research says people choose by mood, but it adds a login step. Rail + label test the bet first. |
+| A5 Personalized Spotlight Queue | 3 | 4 | Time Sinker | Later | AI taste lists repeat the algorithm Tom stopped trusting. Prove human curation first. |
+| A6 Spotlight Digest Email | 4 | 2 | Quick Win | Next | Copies the weekly picks that won Tom over; reaches Wanderers who open the app 1.1×/wk. |
+| A7 Curator Profiles | 3 | 3 | Time Sinker | Later | Named curators rebuild the trust Tom lost. Add once the rail proves out. |
+| A8 Watch Party (Spotlight) | 1 | 5 | Time Sinker | Cut | Sales request; no one in the research asked for group viewing. |
+| A9 Advanced Filter Engine | 2 | 4 | Time Sinker | Cut | More filters means more choosing, the opposite of what Tom left for. |
+| A10 Offline Download (Spotlight) | 1 | 5 | Time Sinker | Cut | Doesn't help anyone decide what to watch; no research signal. |
 
 ## Roadmap
 ### NOW, 3-week sprint
-- **A1 Spotlight Curated Rail**, Reduces choice overload through human-led curation.
-- **A2 'Why You'll Love This' Label**, Helps users make faster, more confident decisions.
-- **A4 Mood-Based Entry Point**, Matches how users choose movies based on mood.
+- **A1 Spotlight Curated Rail**, Hand-picked rail replaces the sequel-stuffed rows Tom quit over.
+- **A2 'Why You'll Love This' Label**, Curator-written reason a pick is worth it, so Wanderers press play faster.
 
 ### NEXT, following 1-2 sprints
-- **A5 Personalized Spotlight Queue**, Big bet once curation rebuilds trust in recommendations.
+- **A3 Hidden Gem Badge**, Cheap way to surface films worth a look beyond trending rows; no proof yet it moves retention.
+- **A4 Mood-Based Entry Point**, Research says people choose by mood, but it adds a login step. Rail + label test the bet first.
+- **A6 Spotlight Digest Email**, Copies the weekly picks that won Tom over; reaches Wanderers who open the app 1.1×/wk.
 
 ### LATER, backlog
-- **A3 Hidden Gem Badge**, Highlights overlooked movies with minimal effort.
-- **A6 Spotlight Digest Email**, Doesn't fix the browsing friction once she's in the app.
+- **A5 Personalized Spotlight Queue**, AI taste lists repeat the algorithm Tom stopped trusting. Prove human curation first.
+- **A7 Curator Profiles**, Named curators rebuild the trust Tom lost. Add once the rail proves out.
 
 ### ✂ Cut List
-- **A7 Curator Profiles**, Could build trust but doesn't directly solve discovery friction.
-- **A8 Watch Party (Spotlight)**, Doesn't address the core discovery problem.
-- **A9 Advanced Filter Engine**, Adds complexity and potentially more decision fatigue.
-- **A10 Offline Download (Spotlight)**, Doesn't help users decide what to watch.
+- **A8 Watch Party (Spotlight)**, Sales request; no one in the research asked for group viewing.
+- **A9 Advanced Filter Engine**, More filters means more choosing, the opposite of what Tom left for.
+- **A10 Offline Download (Spotlight)**, Doesn't help anyone decide what to watch; no research signal.
