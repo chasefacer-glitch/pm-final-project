@@ -42,7 +42,7 @@ pm-final-project/
 ├── 02-discovery/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
 │   ├── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
-│   └── journey-map.md                     ← M2 lab 2: future-state journey map
+│   └── Spotlight — Future State Journey.html ← M2 lab 2: future-state journey map
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
