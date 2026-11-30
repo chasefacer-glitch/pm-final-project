@@ -1,13 +1,13 @@
 # AI Synthesis, Product Health & Insights Summary (Module 2)
 
 ## Responses
-- **Moment of misery / red flag #1 (e.g., “user gave up after 3 tries”):** Bounce: When user exits and freeze, and switches to Youtube
-- **Moment of misery / red flag #2:** Friction: List doesn't sync from mobile and TV
-- **Moment of misery / red flag #3:** Performance: Loud trailer autoplays
+- **Moment of misery / red flag #1 (e.g., “user gave up after 3 tries”):** Bounce: Playback hangs ~60s on the loading spinner, then kicks to the home screen; Raj gave up and opened YouTube (UXR-08 / BUG-1042, 7/10 repro on Samsung Tizen).
+- **Moment of misery / red flag #2:** Friction: My List doesn't sync between mobile and TV; Ken saved a film on his phone and never found it again (UXR-06 / BUG-1058, Critical, 340+ tickets this quarter).
+- **Moment of misery / red flag #3:** Churn: Tom cancelled because the catalog "became a warehouse"; he now watches both hand-picked films a competitor emails him each week (UXR-04).
 - **Product Health & Insights Summary (Claude's output):** Product Health & Insights Summary
 Executive Summary
 
-The product has a few serious stability and sync defects. Lost watchlists, lost resume positions and playback that drops back to the home screen are breaking the core viewing loop on multiple devices. The bigger problem is not technical, though. Even when the app works as designed, users don’t find anything worth watching. They describe a large catalog with no sense of curation, recommendations that feel built to keep them scrolling, and an experience tiring enough that some have gone back to rewatching old favorites, switched to a competitor, or cancelled. Fixing stability will reduce friction, but it won’t fix the fact that users no longer trust the product to make their evenings better, and that is now the main risk to retention.
+Serious sync and stability defects (lost watchlists, lost resume positions, and Smart TV playback that drops back to the home screen) are breaking the core viewing loop across devices. The larger problem is discovery: even when the app works, users describe a huge catalog with no sense of curation and recommendations that feel built to keep them scrolling, and some have fallen back on rewatching old favorites, switched to a competitor, or cancelled. Fixing stability will reduce friction, but it won't restore users' trust that the product can make their evenings better, and that is the main risk to retention.
 
 Thematic Synthesis
 1. Discovery & Decision Fatigue
@@ -40,10 +40,8 @@ Playback falls back to the home screen after about 60 seconds of buffering. This
 Slow cold start on older TVs. Launch takes about 11 seconds on average, and users describe the app as “slow to open” (BUG-1110). Medium
 
 Minor Technical Debt (Low): Subtitle timing drifts on titles longer than 90 minutes (BUG-1099), cover-art thumbnails sometimes fail to load on slow connections (BUG-1104), and the Continue Watching row keeps finished titles for up to 48 hours (BUG-1121).
-
-On severity: where a user interview showed more impact than the bug report’s rating, I raised it. Natural-language search is High here, not Medium, because it’s the main fallback when browsing fails. I kept autoplay at Medium even though one user muted their TV over it.
-- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes: It caught the playback freeze, missing watchlist item, and loud autoplay.
-- **Did it smooth over a critical frustration into a generic bullet point?:** Some: It said users switched apps but left out that Raj gave up and opened YouTube after a minute of buffering.
-- **Did the AI try to suggest features or a roadmap despite the constraints?:** No
-- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** One cancellation can’t establish the main cause of churn.
-- **Logic leak / hallucination #2:** Claude bumped search from Medium to High based on an assumption.
+- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes: it caught all three: the playback freeze (BUG-1042), the My List sync failure (BUG-1058, kept at Critical), and Tom's cancellation and competitor switch (UXR-04).
+- **Did it smooth over a critical frustration into a generic bullet point?:** Yes: it generalized from a handful of users. Choice overload is said to hit "all segments" based on 3 users and one focus group; one user's view (UXR-10) became "users think the algorithm is optimized for engagement"; and "go back to physical media" is cited to UXR-01, 03 and 12 when only UXR-01 says it.
+- **Did the AI try to suggest features or a roadmap despite the constraints?:** No roadmap or recommendations section. The closing line of the executive summary (stability fixes won't restore trust) is a strategic nudge, not a roadmap.
+- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** Overstated churn: one cancellation (UXR-04) became evidence that curation is "the main risk to retention," rated Critical. One user can't establish the main cause of churn.
+- **Logic leak / hallucination #2:** Invented severities: bug reports have severities, interview notes don't. The AI gave UXR-only items Critical/High on its own judgment, and raised search (BUG-1080) from Medium to High on its own claim that search is "the main fallback." Nothing in the data says that.
