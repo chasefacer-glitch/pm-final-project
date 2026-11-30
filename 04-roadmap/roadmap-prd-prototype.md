@@ -43,3 +43,5 @@
 
 ## Interactive roadmap
 - https://claude.ai/artifact/XTyFa66aGL72VGrvQHfWui
+
+![StreamLine Spotlight roadmap](roadmap-screenshot.png)
