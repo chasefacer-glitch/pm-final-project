@@ -1,8 +1,6 @@
-# My Product: Product Management Final Project
+# StreamLine Spotlight: Product Management Final Project
 
-> My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
-
-This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
+> My final project for Product School's **Product Management** certification. **StreamLine Spotlight**, taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
 
 ---
 
@@ -18,8 +16,8 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | 4 | **Roadmap, PRD & Prototype** | M4 | ✅ | `04-roadmap/roadmap-prd-prototype.md` |
 | 4 | **PRD & Prototype Sprint** | M4 | ✅ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ✅ | `05-experimentation/experimentation-plan.md` |
-| 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
+| 6 | **GTM Strategy & Success Dashboard** | M6 | ✅ | `06-launch/gtm-and-dashboard.md` |
+| 6 | **Individual Insights** (reflection) | M6 | ✅ | `06-launch/individual-insights.md` |
 | ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
 
 ## The project in one sentence
